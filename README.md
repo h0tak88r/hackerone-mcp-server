@@ -4,6 +4,8 @@
 
 MCP server that gives Claude Code (or any MCP client) full access to your HackerOne reports, programs, earnings, and scope data via the HackerOne API — including submitting reports and responding to triage.
 
+This is a fork of [Sicks3c/hackerone-mcp-server](https://github.com/Sicks3c/hackerone-mcp-server).
+
 ## Setup
 
 ### 1. Get your HackerOne API token
@@ -13,7 +15,7 @@ Go to **HackerOne > Settings > API Token** and generate one.
 ### 2. Install and build
 
 ```bash
-git clone https://github.com/Sicks3c/hackerone-mcp-server.git
+git clone https://github.com/h0tak88r/hackerone-mcp-server.git
 cd hackerone-mcp-server
 npm install
 npm run build
@@ -51,7 +53,7 @@ Or add manually to `~/.claude.json`:
 ```bash
 claude
 > /mcp
-# You should see "hackerone" listed with 35 tools
+# You should see "hackerone" listed with 38 tools
 ```
 
 ## Tools
@@ -159,7 +161,7 @@ Analyze my report patterns — what severity gets resolved most?
 
 - Connects to the [HackerOne Hacker API v1](https://api.hackerone.com/hacker-resources/) using your personal API token
 - Runs locally over stdio — your credentials never leave your machine
-- Supports both read and write operations (submit reports, add comments, close reports)
+- Supports both read and write operations (submit reports, add comments, manage drafts)
 - Auto-paginates programs, scope, and weakness endpoints so nothing gets silently truncated
 - Uses server-side API filters where available (program, severity, state) for faster searches
 - Built-in retry with exponential backoff for rate limit handling
